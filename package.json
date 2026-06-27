@@ -1,0 +1,185 @@
+{
+  "name": "cinenox-studio-pro",
+  "private": true,
+  "version": "0.0.1",
+  "description": "CiNENOX Production Studio Pro 26 desktop cinema creation suite with CutX editing and a unified Global Media Pool.",
+  "author": "RealDepth Future Technology",
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "build": "vite build",
+    "debug:cutx": "node scripts/cutx-core-debug.mjs",
+    "build:cme": "node scripts/cme-production-test.mjs",
+    "test:cme": "node scripts/cme-production-test.mjs",
+    "build:cutx-core": "node scripts/cutx-core-debug.mjs",
+    "test:cutx-timeline": "node scripts/cutx-timeline-engine.test.mjs",
+    "test:cutx-shortcuts": "node scripts/cutx-shortcuts.test.mjs",
+    "test:production-smoke": "node scripts/cutx-production-smoke.mjs",
+    "test:gstreamer": "node scripts/gstreamer-runtime-audit.mjs",
+    "test:media-formats": "node scripts/media-format-support.test.mjs",
+    "package:preview": "node scripts/package-cinenox-preview.mjs",
+    "prepare:realdepth-models": "node scripts/prepare-realdepth-models.mjs",
+    "prepare:runtime-tools": "node scripts/prepare-runtime-tools.mjs",
+    "desktop": "npm run build && electron .",
+    "desktop:live": "node scripts/desktop-live.mjs",
+    "dist:mac": "npm run dist:mac:universal",
+    "dist:mac:universal": "npm run release:mac:preflight && npm run prepare:realdepth-models && npm run prepare:runtime-tools && npm run build && electron-builder --mac dmg --universal",
+    "dist:mac:universal:test": "npm run prepare:realdepth-models && npm run prepare:runtime-tools && npm run build && electron-builder --config electron-builder.universal-test.cjs --mac dmg --universal",
+    "dist:mac:arm64": "npm run prepare:realdepth-models && npm run prepare:runtime-tools && npm run build && CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac dmg --arm64",
+    "dist:linux": "npm run prepare:realdepth-models && npm run build && npm run debug:cutx && electron-builder --linux AppImage deb --x64",
+    "dist:win": "npm run prepare:realdepth-models && npm run build && npm run debug:cutx && electron-builder --win nsis portable --x64",
+    "dist:all-local": "npm run prepare:realdepth-models && npm run build && npm run debug:cutx && electron-builder --mac dmg --x64",
+    "release:manifest": "node scripts/write-release-manifest.mjs",
+    "release:mac:preflight": "node scripts/macos-release-preflight.mjs",
+    "verify:mac:release": "node scripts/verify-macos-release.mjs",
+    "dev": "vite",
+    "test:ai-proxy": "node scripts/ai-proxy-engine.test.mjs",
+    "test:realdepth-chat": "node scripts/realdepth-chat-smoke.cjs"
+  },
+  "build": {
+    "appId": "com.cinenox.studiopro",
+    "productName": "CiNENOX Production Studio Pro 26",
+    "copyright": "Copyright © 2026 RealDepth Future Technology",
+    "asar": true,
+    "asarUnpack": [
+      "scripts/realdepth_ai_worker.py",
+      "scripts/dowan_vision.swift",
+      "runtime/gstreamer/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "runtime/bin",
+        "to": "bin",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "runtime/realdepth/models",
+        "to": "realdepth-models",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "directories": {
+      "output": "installers"
+    },
+    "files": [
+      "dist/**/*",
+      "desktop/**/*",
+      "runtime/gstreamer/**/*",
+      "scripts/realdepth_ai_worker.py",
+      "scripts/dowan_vision.swift",
+      "native/cutx_core/build/debug/cutx_core_debug_report.json",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "desktop/main.cjs"
+    },
+    "mac": {
+      "category": "public.app-category.video",
+      "icon": "desktop/assets/cinenox-production-studio-pro-26.png",
+      "artifactName": "CiNENOX-Production-Studio-Pro-26-${version}-Universal.${ext}",
+      "target": [
+        "dmg"
+      ],
+      "minimumSystemVersion": "11.0",
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.inherit.plist",
+      "mergeASARs": true,
+      "notarize": true
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "linux": {
+      "category": "AudioVideo",
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    }
+  },
+  "dependencies": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/icons-material": "7.3.5",
+    "@mui/material": "7.3.5",
+    "@popperjs/core": "2.11.8",
+    "@radix-ui/react-accordion": "1.2.3",
+    "@radix-ui/react-alert-dialog": "1.1.6",
+    "@radix-ui/react-aspect-ratio": "1.1.2",
+    "@radix-ui/react-avatar": "1.1.3",
+    "@radix-ui/react-checkbox": "1.1.4",
+    "@radix-ui/react-collapsible": "1.1.3",
+    "@radix-ui/react-context-menu": "2.2.6",
+    "@radix-ui/react-dialog": "1.1.6",
+    "@radix-ui/react-dropdown-menu": "2.1.6",
+    "@radix-ui/react-hover-card": "1.1.6",
+    "@radix-ui/react-label": "2.1.2",
+    "@radix-ui/react-menubar": "1.1.6",
+    "@radix-ui/react-navigation-menu": "1.2.5",
+    "@radix-ui/react-popover": "1.1.6",
+    "@radix-ui/react-progress": "1.1.2",
+    "@radix-ui/react-radio-group": "1.2.3",
+    "@radix-ui/react-scroll-area": "1.2.3",
+    "@radix-ui/react-select": "2.1.6",
+    "@radix-ui/react-separator": "1.1.2",
+    "@radix-ui/react-slider": "1.2.3",
+    "@radix-ui/react-slot": "1.1.2",
+    "@radix-ui/react-switch": "1.1.3",
+    "@radix-ui/react-tabs": "1.1.3",
+    "@radix-ui/react-toggle": "1.1.2",
+    "@radix-ui/react-toggle-group": "1.1.2",
+    "@radix-ui/react-tooltip": "1.1.8",
+    "canvas-confetti": "1.9.4",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "cmdk": "1.1.1",
+    "date-fns": "3.6.0",
+    "embla-carousel-react": "8.6.0",
+    "input-otp": "1.4.2",
+    "lucide-react": "0.487.0",
+    "motion": "12.23.24",
+    "next-themes": "0.4.6",
+    "react-day-picker": "8.10.1",
+    "react-dnd": "16.0.1",
+    "react-dnd-html5-backend": "16.0.1",
+    "react-hook-form": "7.55.0",
+    "react-popper": "2.3.0",
+    "react-resizable-panels": "2.1.7",
+    "react-responsive-masonry": "2.7.1",
+    "react-router": "^7.18.0",
+    "react-slick": "0.31.0",
+    "recharts": "2.15.2",
+    "sonner": "2.0.3",
+    "tailwind-merge": "3.2.0",
+    "tw-animate-css": "1.3.8",
+    "vaul": "1.1.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.12",
+    "@vitejs/plugin-react": "4.7.0",
+    "electron": "^42.4.1",
+    "electron-builder": "^26.15.3",
+    "tailwindcss": "4.1.12",
+    "vite": "6.3.5"
+  },
+  "peerDependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  }
+}

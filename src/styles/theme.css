@@ -1,0 +1,237 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --background: #0e1112;
+  --foreground: #e4ebea;
+  --card: #151a1b;
+  --card-foreground: #e4ebea;
+  --popover: #151a1b;
+  --popover-foreground: #e4ebea;
+  --primary: #70c7be;
+  --primary-foreground: #091312;
+  --secondary: #1a2021;
+  --secondary-foreground: #e4ebea;
+  --muted: #202728;
+  --muted-foreground: #8a9494;
+  --accent: #1f2d2f;
+  --accent-foreground: #d8e7e5;
+  --destructive: #4f9c94;
+  --destructive-foreground: #091312;
+  --border: rgba(128, 146, 144, 0.16);
+  --input: transparent;
+  --input-background: #171d1e;
+  --switch-background: #2a3334;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #70c7be;
+  --chart-1: #70c7be;
+  --chart-2: #4f9c94;
+  --chart-3: #3a5d61;
+  --chart-4: #98b6b2;
+  --chart-5: #c6d7d4;
+  --radius: 0.625rem;
+  --sidebar: #111516;
+  --sidebar-foreground: #e4ebea;
+  --sidebar-primary: #70c7be;
+  --sidebar-primary-foreground: #091312;
+  --sidebar-accent: #1f2526;
+  --sidebar-accent-foreground: #e4ebea;
+  --sidebar-border: rgba(128, 146, 144, 0.16);
+  --sidebar-ring: #70c7be;
+}
+
+.dark {
+  --background: #0e1112;
+  --foreground: #e4ebea;
+  --card: #151a1b;
+  --card-foreground: #e4ebea;
+  --popover: #151a1b;
+  --popover-foreground: #e4ebea;
+  --primary: #70c7be;
+  --primary-foreground: #091312;
+  --secondary: #202728;
+  --secondary-foreground: #e4ebea;
+  --muted: #202728;
+  --muted-foreground: #8a9494;
+  --accent: #1f2d2f;
+  --accent-foreground: #d8e7e5;
+  --destructive: #4f9c94;
+  --destructive-foreground: #091312;
+  --border: rgba(128, 146, 144, 0.16);
+  --input: #202728;
+  --ring: #70c7be;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: #70c7be;
+  --chart-2: #4f9c94;
+  --chart-3: #3a5d61;
+  --chart-4: #98b6b2;
+  --chart-5: #c6d7d4;
+  --sidebar: #111516;
+  --sidebar-foreground: #e4ebea;
+  --sidebar-primary: #70c7be;
+  --sidebar-primary-foreground: #091312;
+  --sidebar-accent: #1f2526;
+  --sidebar-accent-foreground: #e4ebea;
+  --sidebar-border: rgba(128, 146, 144, 0.16);
+  --sidebar-ring: #70c7be;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background:
+      radial-gradient(circle at top, rgba(112, 199, 190, 0.08), transparent 26%),
+      linear-gradient(180deg, #0e1112 0%, #0c0f10 100%);
+  }
+
+  /**
+  * Default typography styles for HTML elements (h1-h4, p, label, button, input).
+  * These are in @layer base, so Tailwind utility classes (like text-sm, text-lg) automatically override them.
+  */
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  label {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  input {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+  }
+
+  .control-launch-card {
+    background: #0c0e10;
+    transition:
+      background-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03);
+  }
+
+  .control-launch-card:hover {
+    transform: translateY(-1px);
+  }
+
+  .control-launch-card[data-tone='teal']:hover {
+    background-color: #103c42;
+    box-shadow: 0 0 0 1px rgba(66, 240, 208, 0.18), 0 10px 26px rgba(0, 0, 0, 0.26);
+  }
+
+  .control-launch-card[data-tone='teal-strong']:hover {
+    background-color: #12463f;
+    box-shadow: 0 0 0 1px rgba(70, 219, 194, 0.2), 0 10px 26px rgba(0, 0, 0, 0.26);
+  }
+
+  .control-launch-card[data-tone='blue']:hover {
+    background-color: #132343;
+    box-shadow: 0 0 0 1px rgba(93, 132, 255, 0.18), 0 10px 26px rgba(0, 0, 0, 0.26);
+  }
+
+  .control-launch-card[data-tone='cyan']:hover {
+    background-color: #10384e;
+    box-shadow: 0 0 0 1px rgba(59, 201, 240, 0.18), 0 10px 26px rgba(0, 0, 0, 0.26);
+  }
+
+  .control-launch-card[data-tone='amber']:hover {
+    background-color: #4a3512;
+    box-shadow: 0 0 0 1px rgba(226, 174, 73, 0.18), 0 10px 26px rgba(0, 0, 0, 0.26);
+  }
+
+  .control-launch-card[data-tone='magenta']:hover {
+    background-color: #4b1a39;
+    box-shadow: 0 0 0 1px rgba(245, 87, 191, 0.18), 0 10px 26px rgba(0, 0, 0, 0.26);
+  }
+
+  .control-launch-card[data-tone='slate']:hover {
+    background-color: #1c2227;
+    box-shadow: 0 0 0 1px rgba(129, 145, 155, 0.16), 0 10px 26px rgba(0, 0, 0, 0.26);
+  }
+
+  .control-launch-card[data-tone='green']:hover {
+    background-color: #103525;
+    box-shadow: 0 0 0 1px rgba(56, 228, 144, 0.18), 0 10px 26px rgba(0, 0, 0, 0.26);
+  }
+}
